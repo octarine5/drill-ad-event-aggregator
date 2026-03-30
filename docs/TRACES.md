@@ -32,8 +32,9 @@
 - **Decision**: Multi-granularity pre-aggregation (1min, 5min, 1hr, 1day) for fast queries
 - **Design**: Hot data (last 24h) in memory, cold data on disk with LRU eviction
 - **Design**: Partition key = ad_id + time_bucket for even distribution
-- **Bug**: Concurrent map writes during aggregation caused race condition
-- **Fix**: Used sync.RWMutex for aggregation maps, sync.Map for hot path
+- **Bug**: LRUCache `__len__` returns 0 for empty cache, making `if cache:` falsy — writes to hot store silently skipped for new granularities
+- **Fix**: Changed `if cache:` to `if cache is not None:` in MetricStore.write() — Python truthiness trap with containers that implement `__len__`
+- **Lesson**: Always use `is not None` when checking for existence of objects that might be empty containers
 
 ### [2026-03-29] Phase 6: Query API
 - **Decision**: RESTful with versioned endpoints (v1)

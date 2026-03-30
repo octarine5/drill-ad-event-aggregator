@@ -110,7 +110,7 @@ class MetricStore:
 
         # Update hot cache
         cache = self.hot_store.get(metric.granularity)
-        if cache:
+        if cache is not None:
             existing = cache.get(key)
             if existing:
                 # Merge: take max counts (idempotent for reprocessing)
