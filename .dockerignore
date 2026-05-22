@@ -1,0 +1,48 @@
+# VCS
+.git
+.gitignore
+.gitattributes
+
+# Python build artifacts
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.egg-info
+.eggs
+build
+dist
+.venv
+venv
+env
+
+# Test / cache
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+.tox
+
+# IDE / OS
+.idea
+.vscode
+.DS_Store
+
+# Local data / tmp
+/tmp
+tmp
+*.log
+*.sqlite
+*.db
+
+# Docs/CI/deploy meta (not needed at runtime)
+docs
+k8s
+DEPLOY.md
+Dockerfile
+.dockerignore
+
+# Claude metadata
+.claude

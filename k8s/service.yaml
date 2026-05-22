@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ad-event-aggregator
+  labels:
+    app.kubernetes.io/name: ad-event-aggregator
+    app.kubernetes.io/component: api
+spec:
+  # User-facing HTTP API — expose externally via LoadBalancer.
+  # Works on EKS/GKE/AKS; on bare K8s, pair with MetalLB or change to NodePort.
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: ad-event-aggregator
+    app.kubernetes.io/component: api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
